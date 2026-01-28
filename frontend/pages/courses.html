@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - EduHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/courses.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">E</span>
+                <a href="../index.html">EduHub</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="courses.html" class="nav-link">Courses</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="signup.html" class="btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Courses Section -->
+    <section class="courses-section">
+        <div class="courses-header">
+            <h1>Our Courses</h1>
+            <p>Explore our comprehensive course catalog</p>
+        </div>
+
+        <div class="courses-container">
+            <!-- Sidebar -->
+            <aside class="courses-sidebar">
+                <div class="filter-group">
+                    <h3>Filters</h3>
+                    
+                    <div class="filter-item">
+                        <h4>Category</h4>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cat-web" name="category" value="web">
+                            <label for="cat-web">Web Development</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cat-data" name="category" value="data">
+                            <label for="cat-data">Data Science</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cat-design" name="category" value="design">
+                            <label for="cat-design">Design</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cat-business" name="category" value="business">
+                            <label for="cat-business">Business</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-item">
+                        <h4>Level</h4>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="level-beginner" name="level" value="beginner">
+                            <label for="level-beginner">Beginner</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="level-intermediate" name="level" value="intermediate">
+                            <label for="level-intermediate">Intermediate</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="level-advanced" name="level" value="advanced">
+                            <label for="level-advanced">Advanced</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-item">
+                        <h4>Price Range</h4>
+                        <input type="range" min="0" max="500" value="500" id="priceRange">
+                        <p>Up to $<span id="priceValue">500</span></p>
+                    </div>
+
+                    <button class="btn btn-primary btn-block">Apply Filters</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="courses-main">
+                <div class="courses-header-controls">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search courses..." id="searchInput">
+                        <button title="Search"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"/></svg></button>
+                    </div>
+                    <div class="sort-dropdown">
+                        <select id="sortBy">
+                            <option value="popular">Most Popular</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="newest">Newest</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Course cards will be inserted here -->
+                    <div class="course-card">
+                        <div class="course-image bg-purple"></div>
+                        <h3>Web Development Masterclass</h3>
+                        <p class="instructor">By Mike Chen</p>
+                        <p class="course-description">Learn HTML, CSS, JavaScript, and modern frameworks</p>
+                        <div class="course-stats">
+                            <span>4.9 (312)</span>
+                            <span>2,456</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="price">$49.99</span>
+                            <button class="btn btn-primary">Enroll</button>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image bg-blue"></div>
+                        <h3>Data Science Fundamentals</h3>
+                        <p class="instructor">By Sarah Johnson</p>
+                        <p class="course-description">Master Python, SQL, and data visualization</p>
+                        <div class="course-stats">
+                            <span>4.8 (245)</span>
+                            <span>1,234</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="price">$59.99</span>
+                            <button class="btn btn-primary">Enroll</button>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image bg-pink"></div>
+                        <h3>UI/UX Design Principles</h3>
+                        <p class="instructor">By Emma Williams</p>
+                        <p class="course-description">Create beautiful and user-friendly interfaces</p>
+                        <div class="course-stats">
+                            <span>4.7 (189)</span>
+                            <span>891</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="price">$44.99</span>
+                            <button class="btn btn-primary">Enroll</button>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image bg-green"></div>
+                        <h3>Mobile App Development</h3>
+                        <p class="instructor">By Alex Kumar</p>
+                        <p class="course-description">Build iOS and Android apps with React Native</p>
+                        <div class="course-stats">
+                            <span>4.6 (156)</span>
+                            <span>678</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="price">$64.99</span>
+                            <button class="btn btn-primary">Enroll</button>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image bg-blue"></div>
+                        <h3>Cloud Computing with AWS</h3>
+                        <p class="instructor">By David Smith</p>
+                        <p class="course-description">Deploy and scale applications on AWS</p>
+                        <div class="course-stats">
+                            <span>4.8 (198)</span>
+                            <span>1,456</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="price">$74.99</span>
+                            <button class="btn btn-primary">Enroll</button>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-image bg-purple"></div>
+                        <h3>Machine Learning for Beginners</h3>
+                        <p class="instructor">By Lisa Park</p>
+                        <p class="course-description">Introduction to ML algorithms and models</p>
+                        <div class="course-stats">
+                            <span>4.7 (234)</span>
+                            <span>2,123</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="price">$69.99</span>
+                            <button class="btn btn-primary">Enroll</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pagination">
+                    <button class="btn-page">← Previous</button>
+                    <button class="btn-page active">1</button>
+                    <button class="btn-page">2</button>
+                    <button class="btn-page">3</button>
+                    <button class="btn-page">Next →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About EduHub</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/courses.js"></script>
+</body>
+</html>

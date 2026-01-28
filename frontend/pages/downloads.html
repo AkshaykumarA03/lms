@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downloads - EduHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">E</span>
+                <a href="../index.html">EduHub</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="my-courses.html" class="nav-link">My Courses</a></li>
+                <li class="nav-item"><a href="courses.html" class="nav-link">Browse</a></li>
+            </ul>
+            <div class="nav-auth">
+                <div class="user-menu">
+                    <button class="user-avatar" id="userAvatar">U</button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" class="logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Downloads Content -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-section">
+                    <h3>Learning</h3>
+                    <ul>
+                        <li><a href="wishlist.html" data-page="wishlist">Wishlist</a></li>
+                        <li><a href="downloads.html" class="active" data-page="downloads">Downloads</a></li>
+                        <li><a href="history.html" data-page="history">Learning History</a></li>
+                    </ul>
+                </div>
+            </aside>
+            <div class="dashboard-main">
+                <div class="welcome-section">
+                    <h1>Downloads</h1>
+                    <p>Access your downloaded course materials</p>
+                </div>
+                <div class="dashboard-card">
+                    <h2>Downloaded Materials</h2>
+                    <p>View and manage your downloaded resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

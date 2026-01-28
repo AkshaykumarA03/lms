@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - EduHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">E</span>
+                <a href="../index.html">EduHub</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="my-courses.html" class="nav-link">My Courses</a></li>
+                <li class="nav-item"><a href="courses.html" class="nav-link">Browse</a></li>
+            </ul>
+            <div class="nav-auth">
+                <div class="user-menu">
+                    <button class="user-avatar" id="userAvatar">U</button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" class="logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-section">
+                    <h3>Navigation</h3>
+                    <ul id="navSidebar">
+                        <li><a href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="my-courses.html" data-page="courses">My Courses</a></li>
+                        <li><a href="assignments.html" data-page="assignments">Assignments</a></li>
+                        <li><a href="progress.html" data-page="progress">Progress</a></li>
+                        <li><a href="certificates.html" data-page="certificates">Certificates</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Account</h3>
+                    <ul id="accountSidebar">
+                        <li><a href="profile.html" class="active" data-page="profile">Profile</a></li>
+                        <li><a href="settings.html" data-page="settings">Settings</a></li>
+                        <li><a href="messages.html" data-page="messages">Messages</a></li>
+                        <li><a href="notifications.html" data-page="notifications">Notifications</a></li>
+                        <li><a href="support.html" data-page="support">Help & Support</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Learning</h3>
+                    <ul id="learningSidebar">
+                        <li><a href="wishlist.html" data-page="wishlist">Wishlist</a></li>
+                        <li><a href="downloads.html" data-page="downloads">Downloads</a></li>
+                        <li><a href="history.html" data-page="history">Learning History</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Tools</h3>
+                    <ul id="toolsSidebar">
+                        <li><a href="forums.html" data-page="forums">Forums</a></li>
+                        <li><a href="bookmarks.html" data-page="bookmarks">Bookmarks</a></li>
+                        <li><a href="calendar.html" data-page="calendar">Calendar</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="dashboard-main">
+                <!-- Error/Success Messages -->
+                <div id="errorContainer" class="error-alert" style="display: none;">
+                    <div class="alert-content">
+                        <span id="errorMessage"></span>
+                        <button class="alert-close" onclick="closeAlert()">×</button>
+                    </div>
+                </div>
+                <div id="successContainer" class="success-alert" style="display: none;">
+                    <div class="alert-content">
+                        <span id="successMessage"></span>
+                        <button class="alert-close" onclick="closeAlert('success')">×</button>
+                    </div>
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h1>User Profile</h1>
+                    <p>Manage your account information and personal details</p>
+                </div>
+
+                <!-- Profile Card -->
+                <div class="dashboard-card">
+                    <h2>Personal Information</h2>
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="Enter your first name" value="John">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Enter your last name" value="Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="Enter your email" value="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea placeholder="Tell us about yourself"></textarea>
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

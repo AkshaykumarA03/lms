@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Videos - EduHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <style>
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+        }
+
+        .video-thumbnail.web {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .video-thumbnail.data {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .video-thumbnail.design {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .video-thumbnail.business {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .play-button {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.3);
+            border: 3px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover .play-button {
+            background: rgba(255,255,255,0.5);
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .video-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .video-duration {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-instructor {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-description {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .video-btn {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+        }
+
+        .video-btn-primary:hover {
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .video-btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .video-btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .video-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 13px;
+            color: #6b7280;
+            padding-top: 12px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .filter-tab.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-close:hover {
+            color: #1f2937;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+
+        .modal-video-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+
+        .modal-video-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .modal-video-description {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .videos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+
+            .video-card {
+                margin-bottom: 10px;
+            }
+
+            .filter-tabs {
+                gap: 5px;
+            }
+
+            .filter-tab {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-meta {
+                gap: 10px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .video-player {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">E</span>
+                <a href="../index.html">EduHub</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="my-courses.html" class="nav-link">My Courses</a></li>
+                <li class="nav-item"><a href="courses.html" class="nav-link">Browse</a></li>
+            </ul>
+            <div class="nav-auth">
+                <div class="user-menu">
+                    <button class="user-avatar" id="userAvatar">U</button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="profile.html">Profile</a>
+                        <a href="settings.html">Settings</a>
+                        <a href="#" class="logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Videos Content -->
+    <section class="dashboard-section">
+        <div class="dashboard-container">
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-section">
+                    <h3>Navigation</h3>
+                    <ul>
+                        <li><a href="dashboard.html" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="my-courses.html" data-page="courses">My Courses</a></li>
+                        <li><a href="assignments.html" data-page="assignments">Assignments</a></li>
+                        <li><a href="progress.html" data-page="progress">Progress</a></li>
+                        <li><a href="certificates.html" data-page="certificates">Certificates</a></li>
+                        <li><a href="videos.html" class="active" data-page="videos">Learning Videos</a></li>
+                    </ul>
+                </div>
+            </aside>
+            <div class="dashboard-main">
+                <!-- Error/Success Messages -->
+                <div id="errorContainer" class="error-alert" style="display: none;">
+                    <div class="alert-content">
+                        <span id="errorMessage"></span>
+                        <button class="alert-close" onclick="closeAlert()">×</button>
+                    </div>
+                </div>
+                <div id="successContainer" class="success-alert" style="display: none;">
+                    <div class="alert-content">
+                        <span id="successMessage"></span>
+                        <button class="alert-close" onclick="closeAlert('success')">×</button>
+                    </div>
+                </div>
+
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h1>Learning Videos</h1>
+                    <p>Watch educational videos to enhance your learning experience</p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All Videos</button>
+                    <button class="filter-tab" data-filter="web">Web Development</button>
+                    <button class="filter-tab" data-filter="data">Data Science</button>
+                    <button class="filter-tab" data-filter="design">Design</button>
+                    <button class="filter-tab" data-filter="business">Business</button>
+                </div>
+
+                <!-- Videos Grid -->
+                <div class="dashboard-card">
+                    <h2>Featured Learning Content</h2>
+                    <div class="videos-grid" id="videosGrid">
+                        <!-- Videos will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeVideoModal()">&times;</button>
+            <div class="video-player" id="videoPlayer"></div>
+            <h2 class="modal-video-title" id="modalVideoTitle"></h2>
+            <div class="modal-video-meta">
+                <span id="modalVideoCategory"></span>
+                <span id="modalVideoDuration"></span>
+                <span id="modalVideoInstructor"></span>
+            </div>
+            <p class="modal-video-description" id="modalVideoDescription"></p>
+            <button class="btn btn-primary" onclick="watchVideo()" style="width: 100%;">Start Watching</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 EduHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/dashboard.js"></script>
+    <script>
+        // Videos data
+        const videosData = [
+            {
+                id: 1,
+                title: 'Introduction to HTML & CSS',
+                category: 'web',
+                duration: '15:30',
+                instructor: 'Sarah Chen',
+                description: 'Learn the fundamentals of HTML and CSS. This comprehensive tutorial covers semantic HTML5 and modern CSS3 techniques.',
+                views: 12540,
+                rating: 4.8,
+                level: 'Beginner'
+            },
+            {
+                id: 2,
+                title: 'JavaScript ES6 Features',
+                category: 'web',
+                duration: '28:45',
+                instructor: 'James Wilson',
+                description: 'Discover the latest JavaScript features introduced in ES6. Learn about arrow functions, destructuring, and async/await.',
+                views: 8920,
+                rating: 4.9,
+                level: 'Intermediate'
+            },
+            {
+                id: 3,
+                title: 'Python Data Analysis with Pandas',
+                category: 'data',
+                duration: '32:15',
+                instructor: 'Dr. Michael Zhang',
+                description: 'Master data manipulation using Pandas library. Includes real-world examples and best practices for data analysis.',
+                views: 15670,
+                rating: 4.7,
+                level: 'Intermediate'
+            },
+            {
+                id: 4,
+                title: 'Machine Learning Basics',
+                category: 'data',
+                duration: '45:20',
+                instructor: 'Dr. Michael Zhang',
+                description: 'Introduction to machine learning concepts, algorithms, and applications. Perfect for beginners in data science.',
+                views: 22100,
+                rating: 4.8,
+                level: 'Beginner'
+            },
+            {
+                id: 5,
+                title: 'UI Design Principles',
+                category: 'design',
+                duration: '24:10',
+                instructor: 'Emma Rodriguez',
+                description: 'Learn fundamental UI design principles including typography, color theory, and layout design best practices.',
+                views: 9845,
+                rating: 4.6,
+                level: 'Beginner'
+            },
+            {
+                id: 6,
+                title: 'Figma for Prototyping',
+                category: 'design',
+                duration: '38:55',
+                instructor: 'Emma Rodriguez',
+                description: 'Master Figma to create interactive prototypes. Learn design systems, components, and collaboration features.',
+                views: 11230,
+                rating: 4.9,
+                level: 'Intermediate'
+            },
+            {
+                id: 7,
+                title: 'Digital Marketing Strategies',
+                category: 'business',
+                duration: '42:30',
+                instructor: 'Robert Thompson',
+                description: 'Comprehensive guide to digital marketing. Cover SEO, social media, email marketing, and analytics.',
+                views: 18500,
+                rating: 4.7,
+                level: 'Intermediate'
+            },
+            {
+                id: 8,
+                title: 'Business Communication',
+                category: 'business',
+                duration: '20:45',
+                instructor: 'Lisa Anderson',
+                description: 'Improve your professional communication skills. Learn presentation techniques and business writing essentials.',
+                views: 7620,
+                rating: 4.5,
+                level: 'Beginner'
+            },
+            {
+                id: 9,
+                title: 'React.js Tutorial',
+                category: 'web',
+                duration: '55:20',
+                instructor: 'James Wilson',
+                description: 'Build modern web applications with React. Learn components, hooks, state management, and best practices.',
+                views: 19800,
+                rating: 4.8,
+                level: 'Intermediate'
+            },
+            {
+                id: 10,
+                title: 'Web Performance Optimization',
+                category: 'web',
+                duration: '31:10',
+                instructor: 'Sarah Chen',
+                description: 'Optimize your websites for speed and performance. Learn about optimization techniques and tools.',
+                views: 13420,
+                rating: 4.6,
+                level: 'Advanced'
+            },
+            {
+                id: 11,
+                title: 'Advanced SQL Queries',
+                category: 'data',
+                duration: '43:25',
+                instructor: 'Dr. Michael Zhang',
+                description: 'Master complex SQL queries. Learn joins, subqueries, window functions, and performance optimization.',
+                views: 10980,
+                rating: 4.7,
+                level: 'Advanced'
+            },
+            {
+                id: 12,
+                title: 'UX Research Methodology',
+                category: 'design',
+                duration: '33:40',
+                instructor: 'Emma Rodriguez',
+                description: 'Learn UX research methodologies including user interviews, surveys, and usability testing techniques.',
+                views: 6850,
+                rating: 4.8,
+                level: 'Intermediate'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentVideo = null;
+
+        // Initialize videos on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderVideos(videosData);
+            setupFilterTabs();
+            setupUserMenu();
+        });
+
+        // Setup filter tabs
+        function setupFilterTabs() {
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    
+                    const filtered = currentFilter === 'all' 
+                        ? videosData 
+                        : videosData.filter(v => v.category === currentFilter);
+                    renderVideos(filtered);
+                });
+            });
+        }
+
+        // Render videos
+        function renderVideos(videos) {
+            const grid = document.getElementById('videosGrid');
+            grid.innerHTML = videos.map(video => `
+                <div class="video-card" onclick="openVideoModal(${video.id})">
+                    <div class="video-thumbnail ${video.category}">
+                        <div class="play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-category">${video.category}</span>
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="video-meta">
+                            <div class="video-duration">⏱ ${video.duration}</div>
+                            <div class="video-instructor">👤 ${video.instructor}</div>
+                        </div>
+                        <p class="video-description">${video.description.substring(0, 100)}...</p>
+                        <div class="video-stats">
+                            <span>⭐ ${video.rating}</span>
+                            <span>👁 ${video.views.toLocaleString()} views</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open video modal
+        function openVideoModal(videoId) {
+            currentVideo = videosData.find(v => v.id === videoId);
+            if (!currentVideo) return;
+
+            document.getElementById('videoPlayer').textContent = '▶ Click to play';
+            document.getElementById('modalVideoTitle').textContent = currentVideo.title;
+            document.getElementById('modalVideoCategory').textContent = `📚 ${currentVideo.category.toUpperCase()}`;
+            document.getElementById('modalVideoDuration').textContent = `⏱ ${currentVideo.duration}`;
+            document.getElementById('modalVideoInstructor').textContent = `👤 ${currentVideo.instructor}`;
+            document.getElementById('modalVideoDescription').textContent = currentVideo.description;
+
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        // Close video modal
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('active');
+            currentVideo = null;
+        }
+
+        // Watch video
+        function watchVideo() {
+            if (currentVideo) {
+                console.log('Playing video:', currentVideo.title);
+                // In a real application, you would redirect to a video player
+                alert('Now playing: ' + currentVideo.title);
+            }
+        }
+
+        // Setup user menu
+        function setupUserMenu() {
+            const userAvatar = document.getElementById('userAvatar');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            
+            if (userAvatar && dropdownMenu) {
+                userAvatar.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+                });
+
+                document.addEventListener('click', function() {
+                    dropdownMenu.style.display = 'none';
+                });
+            }
+
+            // Handle logout
+            const logoutLinks = document.querySelectorAll('.logout');
+            logoutLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (confirm('Are you sure you want to logout?')) {
+                        localStorage.removeItem('user');
+                        localStorage.removeItem('authToken');
+                        window.location.href = 'login.html';
+                    }
+                });
+            });
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('videoModal');
+            if (e.target === modal) {
+                closeVideoModal();
+            }
+        });
+    </script>
+</body>
+</html>
